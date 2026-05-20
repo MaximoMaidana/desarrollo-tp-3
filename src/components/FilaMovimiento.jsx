@@ -5,11 +5,7 @@ function FilaMoviento({movimiento, version, metodo}){
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState(null)
     const [infoExtra, setInfoExtra] = useState(null)
-    const detalle = movimiento.version_group_details.find((d) => 
-            (d.version_group.name === version &&
-            d.move_learn_method.name === metodo
-            )
-    )
+    
 
     function obtenerInfoExtra() {
         setLoading(true)
@@ -30,13 +26,16 @@ function FilaMoviento({movimiento, version, metodo}){
     },[movimiento.move.url])
 
     const descripcionEsp = infoExtra?.flavor_text_entries.find(e => e.language.name === 'es')?.flavor_text;
-
     return (
         <div>
-            <span className="nombre">{movimiento.move.name.replace("-", " ")} |</span>
-            <span className="nivel"> Nivel: {detalle?.level_learned_at} |</span>
-
+            
             {loading && <span> Cargando datos...</span>}
+
+            <span className="nombre">{movimiento.move.name.replace("-", " ").toUpperCase()} |</span>
+            
+            {metodo === "level-up" && (
+                <span className="nivel"> Nivel: {movimiento.detalle?.level_learned_at} |</span>
+            )}
 
             {infoExtra && !loading && (
                 <span className="detalles-extra">
@@ -49,7 +48,7 @@ function FilaMoviento({movimiento, version, metodo}){
                 </span>
             )}
         </div>
-    )
+    )   
 }
 
 export default FilaMoviento
