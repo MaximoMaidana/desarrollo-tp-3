@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import axios from "axios"
 import { useParams } from "react-router-dom"
 import TablaMovimientos from "../components/TablaMovimientos"
+import FiltroMovimientos from "../components/FiltroMovimientos"
 
 function Movimientos (){
     const [pokemon, setPokemon] = useState(null)
@@ -46,12 +47,18 @@ function Movimientos (){
 
     useEffect(()=>{
         obtenerMovimientosFiltrados()
-    }, [pokemon, version])
+    }, [pokemon, version, metodo])
 
 
     return(
         <div>
             <h1>Movimientos de {name}</h1>
+            <FiltroMovimientos 
+                setVersion={setVersion} 
+                version={version}
+                setMetodo={setMetodo}
+                metodo={metodo}
+            />
             <TablaMovimientos 
                 movimientos={movimientos} 
                 version={version}
