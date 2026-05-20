@@ -4,13 +4,16 @@ function SearchBar({obtenerPokemon, obtenerLista}){
 
     const manejarBusqueda = (e) =>{
         e.preventDefault()
-
+        
         if(pokemon.trim()===""){
             obtenerLista(); 
             return; 
         }
-
-        obtenerPokemon(pokemon.trim().toLowerCase())
+        if(isNaN(pokemon)){
+            obtenerPokemon(pokemon.trim().toLowerCase())
+        }else {
+            obtenerPokemon(parseInt(pokemon, 10))
+        }
     }
     return(
         <form onSubmit={manejarBusqueda}>
