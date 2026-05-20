@@ -5,7 +5,6 @@ import traducciones from '../utils/traducciones'
 
 function PokemonCard ({pokemon}){
     const [datosPokemon, setDatosPokemon] = useState(pokemon.types ? pokemon : null)
-    const urlEspecie = pokemon.species.url;
     
     useEffect(()=>{
         if(!datosPokemon && pokemon.url)
@@ -30,7 +29,7 @@ function PokemonCard ({pokemon}){
         <Link to={`/pokemon/${datosPokemon.name}`} className="card-link">
             <div className="card">
                 <img src={imgUrl} alt={pokemon.name} />
-                <h3>{pokemon.name.toUpperCase()}</h3>
+                <h3>{pokemon.name.toUpperCase().replaceAll("-", " ")}</h3>
                 {<p>#{numPokedex}</p>}
                 <div>
                     {datosPokemon.types.map((item) =>{

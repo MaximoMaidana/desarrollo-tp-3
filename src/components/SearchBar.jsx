@@ -10,7 +10,7 @@ function SearchBar({obtenerPokemon, obtenerLista}){
             return; 
         }
         if(isNaN(pokemon)){
-            obtenerPokemon(pokemon.trim().toLowerCase())
+            obtenerPokemon(pokemon.trim().toLowerCase().replaceAll(" ", "-"))
         }else {
             obtenerPokemon(parseInt(pokemon, 10))
         }
