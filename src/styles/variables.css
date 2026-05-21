@@ -1,0 +1,41 @@
+/* theme.css */
+:root {
+    /* Paleta Principal - Estilo Pokédex */
+    --pokedex-rojo: #E3350D;         /* Rojo Pokédex dominante (Botones, detalles) */
+    --pokedex-rojo-oscuro: #B3290A;  /* Rojo oscuro para efectos hover y activos */
+    --pokedex-gris-texto: #313131;   /* Gris oscuro profundo (Fondo de la app / body) */
+    --pokedex-gris-card: #444444;    /* Gris medio para el contenedor de tarjetas e inputs */
+    --pokedex-gris-borde: #555555;   /* Gris intermedio para los bordes del maquetado */
+    --pokedex-gris-fondo: #F2F2F2;   /* Gris claro para contrastes secundarios */
+    --pokedex-blanco: #FFFFFF;       /* Blanco puro para tipografías y badges claros */
+    --pokedex-scrollbar-hover: #ff4d24;
+
+    --fuente-texto: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Tipos Clásicos (Un solo color) */
+    --tipo-fuego: #fd7d24;
+    --tipo-agua: #4592c4;
+    --tipo-planta: #9bcc50;
+    --tipo-electrico: #eed535;
+    --tipo-psiquico: #f366b9;
+    --tipo-hielo: #51c4e7;
+    --tipo-siniestro: #707070;
+    --tipo-hada: #fdb9e9;
+    --tipo-normal: #a4acaf;
+    --tipo-lucha: #d56723;
+    --tipo-veneno: #b97fc9;
+    --tipo-roca: #a38c21;
+    --tipo-bicho: #729f3f;
+    --tipo-fantasma: #7b62a3;
+    --tipo-acero: #9eb7b8;
+
+    /* Tipos Especiales (Dos colores para degradados) */
+    --tipo-dragon-1: #53a4cf;
+    --tipo-dragon-2: #f16e57;
+    
+    --tipo-volador-1: #3dc7ef;
+    --tipo-volador-2: #bdb9b8;
+    
+    --tipo-tierra-1: #f7de3f;
+    --tipo-tierra-2: #ab9842;
+}
