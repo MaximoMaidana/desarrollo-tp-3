@@ -16,15 +16,16 @@ function SearchBar({obtenerPokemon, obtenerLista}){
         }
     }
     return(
-        <form onSubmit={manejarBusqueda}>
+        <form className="search-form" onSubmit={manejarBusqueda}>
             <input 
+                className="search-input"
                 type="text" 
                 id="pokemon" 
                 placeholder="Ingrese el nombre o id"
                 value={pokemon}
                 onChange={(e)=> setPokemon(e.target.value)}
             />
-            <button type="submit">Buscar</button>
+            <button className="search-button" type="submit">Buscar</button>
         </form>
     )
 }

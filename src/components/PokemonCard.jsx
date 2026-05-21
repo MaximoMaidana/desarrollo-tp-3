@@ -25,27 +25,33 @@ function PokemonCard ({pokemon}){
         idReal = datosPokemon.species.url.split("/").filter(Boolean).pop();
     }
     const numPokedex = idReal.toString().padStart(4, "0");
+
     return (
         <Link to={`/pokemon/${datosPokemon.name}`} className="card-link">
             <div className="card">
-                <img src={imgUrl} alt={pokemon.name} />
-                <h3>{pokemon.name.toUpperCase().replaceAll("-", " ")}</h3>
-                {<p>#{numPokedex}</p>}
-                <div>
+                <img className="card-imagen" src={imgUrl} alt={pokemon.name} />
+                <h3 className="card-nombre">{pokemon.name.toUpperCase().replaceAll("-", " ")}</h3>
+                <p className="card-id">#{numPokedex}</p>
+                
+                <div className="card-tipos">
                     {datosPokemon.types.map((item) =>{
                         const tipoIngles = item.type.name
                         const tipoEspanol = traducciones[tipoIngles] || tipoIngles
                         return (
-                        <span key={tipoIngles}>
+                        <span key={tipoIngles} className={`type-badge ${tipoIngles}`}>
                             {tipoEspanol}
                         </span>
                         )
                     })}
                 </div>
+
+                <div className="card-footer">
+                    <Link to={`/pokemon/${datosPokemon.name}/movimientos`} className="moves-link">
+                        movimientos
+                    </Link>
+                </div>
             </div>
-            <div><Link to={`/pokemon/${datosPokemon.name}/movimientos`}>movimientos</Link></div>
         </Link>
-       
     )
 }
 
