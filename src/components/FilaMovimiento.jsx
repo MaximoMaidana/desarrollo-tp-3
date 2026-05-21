@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
+import { traducir } from "../utils/traducir"
+
 
 function FilaMoviento({movimiento, version, metodo}){
     const [loading, setLoading] = useState(false)
@@ -40,8 +42,8 @@ function FilaMoviento({movimiento, version, metodo}){
 
             {infoExtra && !loading && (
                 <span className="detalles-extra">
-                    <span> Base: {infoExtra.damage_class.name}</span> |
-                    <span> Tipo: {infoExtra.type.name}</span> |
+                    <span> Base: {traducir(infoExtra.damage_class.name)}</span> |
+                    <span> Tipo: {traducir(infoExtra.type.name)}</span> |
                     <span> Pwr: {infoExtra.power || 0}</span> |  
                     <span> PP: {infoExtra.pp}</span> |
                     <span> Acc: {infoExtra.accuracy ? `${infoExtra.accuracy}%` : "--"}</span> |
