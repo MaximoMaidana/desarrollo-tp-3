@@ -25,13 +25,14 @@ function FilaMoviento({movimiento, version, metodo}){
         obtenerInfoExtra()
     },[movimiento.move.url])
 
-    const descripcionEsp = infoExtra?.flavor_text_entries.find(e => e.language.name === 'es')?.flavor_text;
+    const descripcionEsp = infoExtra?.flavor_text_entries.find(e => e.language.name === 'es')?.flavor_text
+    const nameEsp = infoExtra?.names.find(e => e.language.name === 'es')?.name
     return (
         <div>
             
             {loading && <span> Cargando datos...</span>}
 
-            <span className="nombre">{movimiento.move.name.replace("-", " ").toUpperCase()} |</span>
+            <span className="nombre">{nameEsp} |</span>
             
             {metodo === "level-up" && (
                 <span className="nivel"> Nivel: {movimiento.detalle?.level_learned_at} |</span>
