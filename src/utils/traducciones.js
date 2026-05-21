@@ -27,7 +27,7 @@ const traducciones = {
     speed: "Velocidad",
 
     //Tipos ataques
-    physical: "Fisico",
+    physical: "Físico",
     special: "Especial",
     status: "Estado",
 };
