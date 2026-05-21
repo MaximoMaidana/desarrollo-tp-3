@@ -30,27 +30,42 @@ function FilaMoviento({movimiento, version, metodo}){
     const descripcionEsp = infoExtra?.flavor_text_entries.find(e => e.language.name === 'es')?.flavor_text
     const nameEsp = infoExtra?.names.find(e => e.language.name === 'es')?.name
     return (
-        <div>
-            
-            {loading && <span> Cargando datos...</span>}
+        <li className="fila-movimiento">
+            {loading ? (
+                <div className="fila-loading">Cargando datos...</div>
+            ) : (
 
-            <span className="nombre">{nameEsp} |</span>
-            
-            {metodo === "level-up" && (
-                <span className="nivel"> Nivel: {movimiento.detalle?.level_learned_at} |</span>
-            )}
-
-            {infoExtra && !loading && (
-                <span className="detalles-extra">
-                    <span> Base: {traducir(infoExtra.damage_class.name)}</span> |
-                    <span> Tipo: {traducir(infoExtra.type.name)}</span> |
-                    <span> Pwr: {infoExtra.power || 0}</span> |  
-                    <span> PP: {infoExtra.pp}</span> |
-                    <span> Acc: {infoExtra.accuracy ? `${infoExtra.accuracy}%` : "--"}</span> |
-                    <span> {descripcionEsp || "Sin descripción disponible."}</span>
+            <>
+                <span className="celda-nombre">{nameEsp}</span>
+                
+                <span>{infoExtra ? traducir(infoExtra.damage_class.name) : "--"}</span>
+                
+                <span className="celda-tipo">
+                    {infoExtra ? (
+                        <span className={`tipo-badge ${infoExtra.type.name}`}>
+                            {traducir(infoExtra.type.name)}
+                        </span>
+                    ) : "--"}
                 </span>
+                
+                <span>
+                    {metodo === "level-up" ? (movimiento.detalle?.level_learned_at || 0) : "--"}
+                </span>
+                
+                <span>{infoExtra ? (infoExtra.power || "--") : "--"}</span>
+                
+                <span>{infoExtra ? infoExtra.pp : "--"}</span>
+                
+                <span>
+                    {infoExtra ? (infoExtra.accuracy ? `${infoExtra.accuracy}%` : "--") : "--"}
+                </span>
+                
+                <span className="celda-descripcion" title={descripcionEsp}>
+                    {descripcionEsp || "Sin descripción disponible."}
+                </span>
+            </>
             )}
-        </div>
+        </li>
     )   
 }
 

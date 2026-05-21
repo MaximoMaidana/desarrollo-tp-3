@@ -3,6 +3,7 @@ import axios from "axios"
 import { useParams } from "react-router-dom"
 import TablaMovimientos from "../components/TablaMovimientos"
 import FiltroMovimientos from "../components/FiltroMovimientos"
+import "../styles/Movimientos.css"
 
 function Movimientos (){
     const [pokemon, setPokemon] = useState(null)
@@ -65,19 +66,24 @@ function Movimientos (){
 
 
     return(
-        <div>
+        <div className="moves-container">
             <h1>Movimientos de {name}</h1>
-            <FiltroMovimientos 
-                setVersion={setVersion} 
-                version={version}
-                setMetodo={setMetodo}
-                metodo={metodo}
-            />
-            <TablaMovimientos 
-                movimientos={movimientos} 
-                version={version}
-                metodo={metodo}
-            />
+            <div className="filtros-container">
+                <FiltroMovimientos 
+                    setVersion={setVersion} 
+                    version={version}
+                    setMetodo={setMetodo}
+                    metodo={metodo}
+                />
+            </div>
+            <div className="main-content">
+                <TablaMovimientos 
+                    movimientos={movimientos} 
+                    version={version}
+                    metodo={metodo}
+                />
+            </div>
+
         </div>
     )
 }
