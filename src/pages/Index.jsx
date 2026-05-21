@@ -79,7 +79,7 @@ function Index (){
             </div>
         </header>
 
-        <div className="paginacion">
+        <div>
             <Paginacion nextUrl={nextUrl} previousUrl={previousUrl} cambiarPagina={cambiarPagina}/>
         </div>
         
@@ -89,7 +89,7 @@ function Index (){
             {!loading && !error && <PokemonGrid listaPokemon={listaPokemon}/>}
         </main>
 
-        <div className="pagination">
+        <div>
             <Paginacion nextUrl={nextUrl} previousUrl={previousUrl} cambiarPagina={cambiarPagina}/>
         </div>
     </div>

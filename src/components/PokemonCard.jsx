@@ -38,7 +38,7 @@ function PokemonCard ({pokemon}){
                         const tipoIngles = item.type.name
                         const tipoEspanol = traducciones[tipoIngles] || tipoIngles
                         return (
-                        <span key={tipoIngles} className={`type-badge ${tipoIngles}`}>
+                        <span key={tipoIngles} className={`tipo-badge ${tipoIngles}`}>
                             {tipoEspanol}
                         </span>
                         )

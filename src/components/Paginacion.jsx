@@ -1,9 +1,9 @@
 function Paginacion({nextUrl, previousUrl, cambiarPagina}){
     
     return(
-        <div>
+        <div className="paginacion">
             <button 
-                className="pagination-btn"
+                className="paginacion-btn"
                 disabled={!previousUrl}
                 onClick={()=>cambiarPagina(previousUrl)}
             >
@@ -11,7 +11,7 @@ function Paginacion({nextUrl, previousUrl, cambiarPagina}){
             </button>
             
             <button 
-                className="pagination-btn"
+                className="paginacion-btn"
                 disabled={!nextUrl}
                 onClick={()=>cambiarPagina(nextUrl)}
             >
