@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
+import { traducir } from "../utils/traducir"
+
 
 function FilaMoviento({movimiento, version, metodo}){
     const [loading, setLoading] = useState(false)
@@ -25,13 +27,14 @@ function FilaMoviento({movimiento, version, metodo}){
         obtenerInfoExtra()
     },[movimiento.move.url])
 
-    const descripcionEsp = infoExtra?.flavor_text_entries.find(e => e.language.name === 'es')?.flavor_text;
+    const descripcionEsp = infoExtra?.flavor_text_entries.find(e => e.language.name === 'es')?.flavor_text
+    const nameEsp = infoExtra?.names.find(e => e.language.name === 'es')?.name
     return (
         <div>
             
             {loading && <span> Cargando datos...</span>}
 
-            <span className="nombre">{movimiento.move.name.replace("-", " ").toUpperCase()} |</span>
+            <span className="nombre">{nameEsp} |</span>
             
             {metodo === "level-up" && (
                 <span className="nivel"> Nivel: {movimiento.detalle?.level_learned_at} |</span>
@@ -39,8 +42,8 @@ function FilaMoviento({movimiento, version, metodo}){
 
             {infoExtra && !loading && (
                 <span className="detalles-extra">
-                    <span> Base: {infoExtra.damage_class.name}</span> |
-                    <span> Tipo: {infoExtra.type.name}</span> |
+                    <span> Base: {traducir(infoExtra.damage_class.name)}</span> |
+                    <span> Tipo: {traducir(infoExtra.type.name)}</span> |
                     <span> Pwr: {infoExtra.power || 0}</span> |  
                     <span> PP: {infoExtra.pp}</span> |
                     <span> Acc: {infoExtra.accuracy ? `${infoExtra.accuracy}%` : "--"}</span> |
