@@ -1,7 +1,3 @@
-/* =========================================
-   ESTILOS DE LA PANTALLA DE MOVIMIENTOS
-========================================= */    
-
 .moves-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -14,9 +10,7 @@
     box-sizing: border-box;
 }
 
-/* =========================================
-   HEADER ENRIQUECIDO (Sprite + Info)
-========================================= */
+/* Header */
 .moves-header {
     display: flex;
     justify-content: space-between;
@@ -102,38 +96,36 @@
     border-color: var(--pokedex-rojo-oscuro);
 }
 
-/* =========================================
-   FILTROS (Inline, simétricos y limpios)
-========================================= */
+/*Filtros */
 .filtros-container {
     display: flex;
-    justify-content: flex-start; /* Alineados al inicio como la tabla */
-    gap: 30px; /* Separación cómoda entre el bloque de versión y el de método */
+    justify-content: flex-start;
+    gap: 30px; 
     width: 100%;
     margin-top: 0;
-    margin-bottom: 24px; /* DISTANCIA EXACTA: 24px hacia la tabla */
+    margin-bottom: 15px;
     box-sizing: border-box;
     flex-shrink: 0;
 }
 
 .filtro {
     display: flex;
-    flex-direction: row; /* ¡Vuelve a estar uno al lado del otro! */
+    flex-direction: row;
     align-items: center;
-    gap: 12px; /* Separación interna entre el texto y su select */
+    gap: 12px;
 }
 
 .filtro-label {
     font-size: 0.85rem;
     font-weight: bold;
-    color: var(--pokedex-label-mutado); /* Tu gris claro intermedio */
+    color: var(--pokedex-label-mutado);
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    white-space: nowrap; /* Evita que el texto se parta en dos renglones */
+    white-space: nowrap;
 }
 
 .filtro-select {
-    padding: 10px 35px 10px 15px; /* Altura estilizada inline */
+    padding: 10px 35px 10px 15px; 
     font-size: 0.9rem;
     font-weight: 600;
     border-radius: 8px;
@@ -160,7 +152,7 @@
 .main-content {
     flex: 1; 
     min-height: 0; 
-    margin-bottom: 30px; /* Despega por completo el fondo de la tabla del piso del monitor */
+    margin-bottom: 30px;
 }
 
 .tabla-movimientos-container {
@@ -184,7 +176,7 @@
 }
 
 .header-tabla {
-    background-color: var(--pokedex-tabla-header-bg); /* Variable nueva oscura */
+    background-color: var(--pokedex-tabla-header-bg);
     border-bottom: 2px solid var(--pokedex-gris-borde);
     font-weight: bold;
     font-size: 0.95rem;
@@ -205,7 +197,7 @@
 .fila-movimiento {
     border-bottom: 1px solid #555555;
     font-size: 0.95rem;
-    color: var(--pokedex-gris-fondo); /* CORREGIDO: Vuelve a tu gris claro legible */
+    color: var(--pokedex-gris-fondo);
     transition: background-color 0.15s ease;
 }
 
@@ -214,7 +206,7 @@
 }
 
 .fila-movimiento:hover {
-    background-color: var(--pokedex-tabla-fila-hover); /* Variable nueva hover */
+    background-color: var(--pokedex-tabla-fila-hover);
 }
 
 .celda-nombre {
@@ -241,9 +233,10 @@
     text-align: left;
     font-size: 0.85rem;
     color: #ccc;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal; 
+    word-wrap: break-word;
+    line-height: 1.3;
+    padding: 4px 0;
 }
 
 /* Scroll Tabla */
@@ -262,12 +255,12 @@
 }
 
 .tabla-vacia {
-    display: block; /* Rompe el grid para centrar el texto completo */
+    display: block;
     text-align: center;
     padding: 50px 20px;
     font-size: 1.05rem;
     font-weight: 600;
-    color: var(--pokedex-label-mutado); /* Usa el gris intermedio sutil */
+    color: var(--pokedex-label-mutado);
     font-style: italic;
     letter-spacing: 0.5px;
 }

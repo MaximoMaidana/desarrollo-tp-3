@@ -3,7 +3,7 @@ import axios from "axios"
 import { traducir } from "../utils/traducir"
 
 
-function FilaMoviento({movimiento, version, metodo}){
+function FilaMovimiento({movimiento, version, metodo}){
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState(null)
     const [infoExtra, setInfoExtra] = useState(null)
@@ -29,6 +29,7 @@ function FilaMoviento({movimiento, version, metodo}){
 
     const descripcionEsp = infoExtra?.flavor_text_entries.find(e => e.language.name === 'es')?.flavor_text
     const nameEsp = infoExtra?.names.find(e => e.language.name === 'es')?.name
+    const nameFinal = nameEsp || movimiento.move.name.replace("-", " ")
     return (
         <li className="fila-movimiento">
             {loading ? (
@@ -36,7 +37,7 @@ function FilaMoviento({movimiento, version, metodo}){
             ) : (
 
             <>
-                <span className="celda-nombre">{nameEsp}</span>
+                <span className="celda-nombre">{nameFinal}</span>
                 <span>{infoExtra ? traducir(infoExtra.damage_class.name) : "--"}</span>
                 <span className="celda-tipo">
                     {infoExtra ? (
@@ -62,4 +63,4 @@ function FilaMoviento({movimiento, version, metodo}){
     )   
 }
 
-export default FilaMoviento
+export default FilaMovimiento
