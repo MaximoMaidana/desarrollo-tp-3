@@ -1,5 +1,4 @@
-import FilaMoviento from "./FilaMovimiento"
-
+import FilaMovimiento from "./FilaMovimiento"
 function TablaMovimientos ({movimientos, version, metodo}){
     
     return(
@@ -15,14 +14,20 @@ function TablaMovimientos ({movimientos, version, metodo}){
                 <span>Descripción</span>
             </div>
             <ul className="tabla-cuerpo">
-                {movimientos.map((m)=>(
-                    <FilaMoviento 
-                        key={m.move.name} 
-                        movimiento={m}
-                        version={version} 
-                        metodo={metodo}   
-                    />
-                ))}        
+                {movimientos.length === 0 ? (
+                    <li className="tabla-vacia">
+                        No se encontraron movimientos para esta combinación de versión y método.
+                    </li>
+                ) : (
+                    movimientos.map((m) => (
+                        <FilaMovimiento 
+                            key={m.move.name} 
+                            movimiento={m}
+                            version={version} 
+                            metodo={metodo}   
+                        />
+                    ))
+                )}        
             </ul>
         </div>
     )

@@ -260,3 +260,14 @@
 .tabla-cuerpo::-webkit-scrollbar-thumb:hover {
     background-color: var(--pokedex-scrollbar-hover);
 }
+
+.tabla-vacia {
+    display: block; /* Rompe el grid para centrar el texto completo */
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--pokedex-label-mutado); /* Usa el gris intermedio sutil */
+    font-style: italic;
+    letter-spacing: 0.5px;
+}

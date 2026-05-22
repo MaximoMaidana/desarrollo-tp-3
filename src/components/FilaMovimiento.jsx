@@ -37,9 +37,7 @@ function FilaMoviento({movimiento, version, metodo}){
 
             <>
                 <span className="celda-nombre">{nameEsp}</span>
-                
                 <span>{infoExtra ? traducir(infoExtra.damage_class.name) : "--"}</span>
-                
                 <span className="celda-tipo">
                     {infoExtra ? (
                         <span className={`tipo-badge ${infoExtra.type.name}`}>
@@ -47,19 +45,14 @@ function FilaMoviento({movimiento, version, metodo}){
                         </span>
                     ) : "--"}
                 </span>
-                
                 <span>
                     {metodo === "level-up" ? (movimiento.detalle?.level_learned_at || 0) : "--"}
                 </span>
-                
                 <span>{infoExtra ? (infoExtra.power || "--") : "--"}</span>
-                
                 <span>{infoExtra ? infoExtra.pp : "--"}</span>
-                
                 <span>
                     {infoExtra ? (infoExtra.accuracy ? `${infoExtra.accuracy}%` : "--") : "--"}
                 </span>
-                
                 <span className="celda-descripcion" title={descripcionEsp}>
                     {descripcionEsp || "Sin descripción disponible."}
                 </span>
