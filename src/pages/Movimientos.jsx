@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
-import { useParams } from "react-router-dom"
+import { useParams, useNavigate } from "react-router-dom"
 import TablaMovimientos from "../components/TablaMovimientos"
 import FiltroMovimientos from "../components/FiltroMovimientos"
 import "../styles/Movimientos.css"
@@ -13,6 +13,19 @@ function Movimientos (){
     const [metodo, setMetodo] = useState('level-up')
     const [movimientos, setMovimiento] = useState([])
     const { name } = useParams(); 
+    const navigate = useNavigate(); // Para que funcione el botón Volver si lo usás
+
+    // Función auxiliar para traducir los tipos en el header
+    const traducir = (tipo) => {
+        const tiposEsp = {
+            normal: "Normal", fighting: "Lucha", flying: "Volador", poison: "Veneno",
+            ground: "Tierra", rock: "Roca", bug: "Bicho", ghost: "Fantasma",
+            steel: "Acero", fire: "Fuego", water: "Agua", grass: "Planta",
+            electric: "Eléctrico", psychic: "Psíquico", ice: "Hielo",
+            dragon: "Dragón", dark: "Siniestro", fairy: "Hada"
+        };
+        return tiposEsp[tipo] || tipo;
+    };
 
     function obtenerPokemon(){
         setLoading(true)
@@ -64,28 +77,58 @@ function Movimientos (){
         obtenerMovimientosFiltrados()
     }, [pokemon, version, metodo])
 
-
     return(
         <div className="moves-container">
-            <h1>Movimientos de {name}</h1>
-            <div className="filtros-container">
-                <FiltroMovimientos 
-                    setVersion={setVersion} 
-                    version={version}
-                    setMetodo={setMetodo}
-                    metodo={metodo}
-                />
-            </div>
-            <div className="main-content">
-                <TablaMovimientos 
-                    movimientos={movimientos} 
-                    version={version}
-                    metodo={metodo}
-                />
-            </div>
+            {loading && <div className="loading-global">Cargando datos del Pokémon...</div>}
+            {error && <div className="error-global">{error}</div>}
 
+            {pokemon && !loading && (
+                <>
+                    <div className="moves-header">
+                        <div className="header-info-pokemon">
+                            <img 
+                                src={pokemon.sprites?.front_default} 
+                                alt={pokemon.name} 
+                                className="header-sprite" 
+                            />
+                            
+                            <div className="header-textos">
+                                <span className="header-id"># {pokemon.id?.toString().padStart(4, '0')}</span>
+                                <h1 className="moves-title">{pokemon.name}</h1>
+                            </div>
+
+                            <div className="header-tipos">
+                                {pokemon.types?.map(t => (
+                                    <span key={t.type.name} className={`tipo-badge ${t.type.name}`}>
+                                        {traducir(t.type.name)}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                                
+                        <button className="btn-back" onClick={() => navigate(-1)}>Volver</button>
+                    </div>
+
+                    <div className="filtros-container">
+                        <FiltroMovimientos 
+                            setVersion={setVersion} 
+                            version={version}
+                            setMetodo={setMetodo}
+                            metodo={metodo}
+                        />
+                    </div>
+
+                    <div className="main-content">
+                        <TablaMovimientos 
+                            movimientos={movimientos} 
+                            version={version}
+                            metodo={metodo}
+                        />
+                    </div>
+                </>
+            )}
         </div>
     )
 }
 
-export default Movimientos
+export default Movimientos; 
