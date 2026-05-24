@@ -2,12 +2,13 @@
 function FiltroMovimientos({setVersion, version, setMetodo, metodo}){
 
     return(
-        <div>
-            <div>
-                <label htmlFor="select-version">
+        <div className="filtros-container">
+            <div className="filtro">
+                <label htmlFor="select-version" className="filtro-label">
                     Juego / Versión:
                 </label>
                 <select 
+                    className="filtro-select"
                     id="select-version"
                     value={version} 
                     onChange={(e) => setVersion(e.target.value)}
@@ -53,11 +54,12 @@ function FiltroMovimientos({setVersion, version, setMetodo, metodo}){
                     </optgroup>
                 </select>
             </div>
-            <div>
-                <label htmlFor="select-metodo">
+            <div className="filtro">
+                <label htmlFor="select-metodo" className="filtro-label">
                     Método de obtención:
                 </label>
                 <select 
+                    className="filtro-select"
                     id="select-metodo"
                     value={metodo} 
                     onChange={(e) => setMetodo(e.target.value)}
