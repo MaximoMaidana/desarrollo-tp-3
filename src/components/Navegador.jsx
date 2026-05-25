@@ -1,28 +1,24 @@
 import { NavLink } from "react-router-dom";
 import "../styles/Navegador.css"
+import HomeIcon from "../assets/iconos/home.svg?react";
 
 function Navegador (){
     return(
         <nav className="navegador">
-            <div className="nav-marca">
-                <span className="nav-titulo ">POKÉDEX</span>
-            </div>
-            <div className="nav-links">
-                <NavLink
-                    to="/"
-                    className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
-                >
-                    Inicio
-                </NavLink>
-                <NavLink
-                    to="/comparar"
-                    className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
-                >
-                    Comparar
-                </NavLink>
-            </div>
+            <NavLink
+                to="/"
+                className={({ isActive }) => `nav-item nav-inicio ${isActive ? "active" : ""}`}
+                title="Ir al Inicio"
+            >
+                <HomeIcon />
+            </NavLink>
+            <NavLink
+                to="/comparar"
+                className={({ isActive }) => `nav-item nav-comparar ${isActive ? "active" : ""}`}
+            >
+                Comparar
+            </NavLink>
         </nav>
-        
     )
 }
 
