@@ -5,6 +5,7 @@ import { URL_BASE_API } from "../utils/constantes";
 import StatsBlock from "../components/StatsBlock.jsx";
 import PokemonPerfil from "../components/PokemonPerfil.jsx";
 import DatosEntrenamiento from "../components/DatosEntrenamiento.jsx";
+import CadenaEvolutiva from "../components/CadenaEvolutiva.jsx";
 function PokemonDetalle() {
     const { name } = useParams(); //lee :name de la url
     const [pokemonData, setPokemonData] = useState(null);
