@@ -9,6 +9,9 @@
     --pokedex-gris-fondo: #F2F2F2;   /* Gris claro para contrastes secundarios */
     --pokedex-blanco: #FFFFFF;       /* Blanco puro para tipografías y badges claros */
     --pokedex-scrollbar-hover: #ff4d24;
+    --pokedex-tabla-header-bg: #222222;  /* Fondo oscuro específico para el tope de la tabla */
+    --pokedex-tabla-fila-hover: #555555; /* Gris intermedio para iluminar la fila en hover */
+    --pokedex-label-mutado: #999999;
 
     --fuente-texto: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
