@@ -71,29 +71,6 @@ function Index (){
             <Paginacion nextUrl={nextUrl} previousUrl={previousUrl} cambiarPagina={cambiarPagina}/>
         </div>
     )
-    return(
-    <div className="index-container">
-        <header className="index-header">
-            <div className="search-container">
-                <SearchBar obtenerPokemon={obtenerPokemon} obtenerLista={obtenerLista}/>
-            </div>
-        </header>
-
-        <div>
-            <Paginacion nextUrl={nextUrl} previousUrl={previousUrl} cambiarPagina={cambiarPagina}/>
-        </div>
-        
-        <main className="main-content">
-            {loading && <p className="loading">Cargando datos...</p>}
-            {error && <p className="error">{error}</p>}
-            {!loading && !error && <PokemonGrid listaPokemon={listaPokemon}/>}
-        </main>
-
-        <div>
-            <Paginacion nextUrl={nextUrl} previousUrl={previousUrl} cambiarPagina={cambiarPagina}/>
-        </div>
-    </div>
-)
 }   
 
 export default Index
