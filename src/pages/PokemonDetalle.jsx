@@ -40,7 +40,8 @@ function PokemonDetalle() {
                     
                     <DatosEntrenamiento
                         experienciaBase={pokemonData.base_experience} 
-                        habilidades={pokemonData.abilities} 
+                        habilidades={pokemonData.abilities}
+                        nombrePokemon={pokemonData.name}
                     />
                 </div>
 
@@ -55,7 +56,8 @@ function PokemonDetalle() {
 
             {/* Evolución */}
             <div className="evolution-section">
-                <h3>Cadena Evolutiva (Próximamente)</h3>
+                <CadenaEvolutiva urlEspecie={pokemonData.species.url} nombrePokemonActual={pokemonData.name} />
+
             </div>
         </div>
     );
