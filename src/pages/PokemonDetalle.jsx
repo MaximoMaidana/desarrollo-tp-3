@@ -6,6 +6,7 @@ import StatsBlock from "../components/StatsBlock.jsx";
 import PokemonPerfil from "../components/PokemonPerfil.jsx";
 import DatosEntrenamiento from "../components/DatosEntrenamiento.jsx";
 import CadenaEvolutiva from "../components/CadenaEvolutiva.jsx";
+import SelectorVariantes from "../components/SelectorVariantes.jsx";
 import "../styles/CadenaEvolutiva.css";
 function PokemonDetalle() {
     const { name } = useParams(); //lee :name de la url
@@ -34,7 +35,10 @@ function PokemonDetalle() {
     return(
         <div className="detalle-pokemon">
             <h2>{pokemonData.name.toUpperCase()}</h2>
-            
+            <SelectorVariantes 
+                    urlEspecie={pokemonData.species.url} 
+                    nombrePokemonActual={name} 
+                />
             <div className="detail-layout">
                 {/* Data Blocks */}
                 <div className="columna-izquierda">
