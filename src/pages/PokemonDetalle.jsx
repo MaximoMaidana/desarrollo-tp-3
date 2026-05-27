@@ -3,6 +3,7 @@ import axios from "axios";
 import { useState, useEffect } from "react";
 import { URL_BASE_API } from "../utils/constantes";
 import StatsBlock from "../components/StatsBlock.jsx";
+import PokemonPerfil from "../components/PokemonPerfil.jsx";
 import DatosEntrenamiento from "../components/DatosEntrenamiento.jsx";
 import CadenaEvolutiva from "../components/CadenaEvolutiva.jsx";
 import "../styles/CadenaEvolutiva.css";
@@ -48,10 +49,7 @@ function PokemonDetalle() {
 
                 {/* Perfil al costado */}
                 <div className="columna-derecha">
-                    <div className="placeholder-card">
-                        <h3>Ficha del Pokémon (Próximamente)</h3>
-                        {/* recibe pokemonData.sprites, weight, height, y cries */}
-                    </div>
+                    <PokemonPerfil datos={pokemonData} />
                 </div>
             </div>
 
