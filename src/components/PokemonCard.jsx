@@ -4,20 +4,27 @@ import { Link } from "react-router-dom";
 import { traducir } from "../utils/traducir"
 
 function PokemonCard ({pokemon}){
-    const [datosPokemon, setDatosPokemon] = useState(pokemon.types ? pokemon : null)
+    const [datosPokemon, setDatosPokemon] = useState(null);
     
-    useEffect(()=>{
-        if(!datosPokemon && pokemon.url)
+    
+    useEffect(() => {
+        if (!pokemon.url) return;
+        
+        setDatosPokemon(null);
         axios.get(`${pokemon.url}`)
-        .then((response)=>{
-            setDatosPokemon(response.data)
-        })
-    },[datosPokemon, pokemon.url])
+            .then((response) => {
+                setDatosPokemon(response.data);
+            })
+            .catch((err) => {
+                console.error("Error cargando tarjeta:", err);
+            });
+            
+    }, [pokemon.url]);
 
     if (!datosPokemon) {
         return <div className="card">Cargando...</div>;
     }
-    const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${datosPokemon.id}.png`;
+    const imgUrl = datosPokemon.sprites?.front_default || `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${datosPokemon.id}.png`;
     
     let idReal = datosPokemon.id;
 
