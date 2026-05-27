@@ -3,38 +3,47 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import { traducir } from "../utils/traducir"
 import Loading from "./Loading";
-function PokemonCard ({pokemon}){
-    const [datosPokemon, setDatosPokemon] = useState(pokemon.types ? pokemon : null)
-    const [loading, setLoading] = useState(false)
-    const [error, setError] = useState(null)
-    
-    useEffect(()=>{
-        if(!datosPokemon && pokemon.url){
-            setLoading(true)
-            setError(null)
-            axios.get(`${pokemon.url}`)
-            .then((response)=>{
-                setLoading(false)
-                setDatosPokemon(response.data)
-            })      
-            .catch ((err)=>{
-                setLoading(false);
-                setError("No se pudo cargar el Pokemon")
-            })
-        }
-    },[pokemon.url])
 
+function PokemonCard ({pokemon}){
+    const [datosPokemon, setDatosPokemon] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+    
+    useEffect(() => {
+        if (!pokemon.url) return;
+
+        
+        setLoading(true);
+        setError(null);
+        setDatosPokemon(null);
+
+        axios.get(`${pokemon.url}`)
+            .then((response) => {
+                setLoading(false);
+                setDatosPokemon(response.data);
+            })
+            .catch((err) => {
+                setLoading(false);
+                setError("No se pudo cargar el Pokémon");
+                console.error("Error cargando tarjeta:", err);
+            });
+            
+    }, [pokemon.url]);
+
+    
     if (loading) {
         return (
             <div className="card loading-card">
                 <Loading/>
             </div>
-        )
+        );
     }
 
+    
     if (!datosPokemon) return null;
 
-    const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${datosPokemon.id}.png`;
+    
+    const imgUrl = datosPokemon.sprites?.front_default || `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${datosPokemon.id}.png`;
     
     let idReal = datosPokemon.id;
 
