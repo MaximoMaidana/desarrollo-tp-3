@@ -38,8 +38,13 @@ function Comparador() {
                 }
             })
             .catch(() => {
-                if (slot === "A") setErrorA("Pokémon no encontrado.");
-                else setErrorB("Pokémon no encontrado.");
+                if (slot === "A") {
+                setPokemonA(null);
+                setErrorA("Pokémon no encontrado.");
+            } else {
+                setPokemonB(null);
+                setErrorB("Pokémon no encontrado.");
+            }
             });
     };
 
@@ -64,6 +69,7 @@ function Comparador() {
                     error={errorA} 
                     slotLabel="A" 
                     onBuscar={(nombre) => ejecutarBusqueda(nombre, "A")} 
+                    onLimpiar={() => { setPokemonA(null); setErrorA(null); }}
                 />
 
                 <div className="columna-matriz-metricas">
@@ -117,7 +123,8 @@ function Comparador() {
                     pokemon={pokemonB} 
                     error={errorB} 
                     slotLabel="B" 
-                    onBuscar={(nombre) => ejecutarBusqueda(nombre, "B")} 
+                    onBuscar={(nombre) => ejecutarBusqueda(nombre, "B")}
+                    onLimpiar={() => { setPokemonB(null); setErrorB(null); }}
                 />
             </div>
         </div>
