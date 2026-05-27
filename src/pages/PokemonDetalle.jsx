@@ -6,6 +6,8 @@ import StatsBlock from "../components/StatsBlock.jsx";
 import PokemonPerfil from "../components/PokemonPerfil.jsx";
 import DatosEntrenamiento from "../components/DatosEntrenamiento.jsx";
 import CadenaEvolutiva from "../components/CadenaEvolutiva.jsx";
+import Loading from "../components/Loading.jsx";
+import SelectorVariantes from "../components/SelectorVariantes.jsx";
 import "../styles/CadenaEvolutiva.css";
 function PokemonDetalle() {
     const { name } = useParams(); //lee :name de la url
@@ -27,14 +29,17 @@ function PokemonDetalle() {
 
     }, [name]);
 
-    if (loading) return <div className="loading">Cargando detalles...</div>;
+    if (loading) return <div className="loading"><Loading/></div>;
     if (!pokemonData) return <div className="error">Pokémon no encontrado</div>;
     
     
     return(
         <div className="detalle-pokemon">
             <h2>{pokemonData.name.toUpperCase()}</h2>
-            
+            <SelectorVariantes 
+                    urlEspecie={pokemonData.species.url} 
+                    nombrePokemonActual={name} 
+                />
             <div className="detail-layout">
                 {/* Data Blocks */}
                 <div className="columna-izquierda">
@@ -56,7 +61,7 @@ function PokemonDetalle() {
 
             {/* Evolución */}
             <div className="evolution-section">
-                <CadenaEvolutiva urlEspecie={pokemonData.species.url} />
+                <CadenaEvolutiva urlEspecie={pokemonData.species.url} nombrePokemonActual={pokemonData.name} />
             </div>
             
         </div>

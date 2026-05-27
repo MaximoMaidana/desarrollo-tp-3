@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import ItemHabilidad from "./ItemHabilidad";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import Loading from "./Loading";
 
 function DatosEntrenamiento({ experienciaBase, habilidades, nombrePokemon }) {
     const [habilidadesTraducidas, setHabilidadesTraducidas] = useState([]);
@@ -76,7 +77,7 @@ function DatosEntrenamiento({ experienciaBase, habilidades, nombrePokemon }) {
             <div className="grupo-info-perfil">
                 <h4>Habilidades</h4>
                 {loading ? (
-                    <p className="cargando-texto">Traduciendo habilidades...</p>
+                    <p className="cargando-texto"><Loading/></p>
                 ) : (
                     <ul className="lista-habilidades">
                         {habilidadesTraducidas.map((hab) => (

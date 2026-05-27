@@ -265,3 +265,14 @@
     font-style: italic;
     letter-spacing: 0.5px;
 }
+
+.fila-loading {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fila-loading .spinner-icono {
+    font-size: 20px; 
+}
