@@ -1,0 +1,52 @@
+.error-contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.error-tarjeta {
+    background-color: #2a2a2a; /* Fondo gris oscuro como sus tarjetas */
+    border: 2px solid #E3350D; /* Rojo Pokédex */
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.error-icono {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.error-titulo {
+    color: #ffffff;
+    font-size: 1.4rem;
+    margin: 0 0 10px 0;
+    font-family: system-ui, sans-serif;
+}
+
+.error-mensaje {
+    color: #cccccc;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.btn-reintentar {
+    background-color: #E3350D;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-reintentar:hover {
+    background-color: #b52a0a;
+}
