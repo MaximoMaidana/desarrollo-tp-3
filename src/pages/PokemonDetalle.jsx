@@ -6,6 +6,7 @@ import StatsBlock from "../components/StatsBlock.jsx";
 import PokemonPerfil from "../components/PokemonPerfil.jsx";
 import DatosEntrenamiento from "../components/DatosEntrenamiento.jsx";
 import CadenaEvolutiva from "../components/CadenaEvolutiva.jsx";
+import "../styles/CadenaEvolutiva.css";
 function PokemonDetalle() {
     const { name } = useParams(); //lee :name de la url
     const [pokemonData, setPokemonData] = useState(null);
@@ -42,7 +43,8 @@ function PokemonDetalle() {
                     
                     <DatosEntrenamiento
                         experienciaBase={pokemonData.base_experience} 
-                        habilidades={pokemonData.abilities} 
+                        habilidades={pokemonData.abilities}
+                        nombrePokemon={pokemonData.name}
                     />
                 </div>
 
@@ -54,8 +56,9 @@ function PokemonDetalle() {
 
             {/* Evolución */}
             <div className="evolution-section">
-                <CadenaEvolutiva urlEspecie={pokemonData.species.url} />
+                <CadenaEvolutiva urlEspecie={pokemonData.species.url} nombrePokemonActual={pokemonData.name} />
             </div>
+            
         </div>
     );
 }
