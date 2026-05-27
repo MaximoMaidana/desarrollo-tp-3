@@ -2,7 +2,9 @@ import { useState } from "react";
 import { traducir } from "../utils/traducir";
 import { obtenerPerfilDefensivo } from "../utils/tablaTipos";
 import SearchBar from "./SearchBar";
-function ComparadorCard({ pokemon, error, onBuscar, slotLabel, onLimpiar }) {
+import Error from "./Error";
+import Loading from "./Loading";
+function ComparadorCard({ pokemon, error, loading, onBuscar, slotLabel, onLimpiar }) {
   
 
     const manejarEnvio = (e) => {
@@ -24,9 +26,11 @@ function ComparadorCard({ pokemon, error, onBuscar, slotLabel, onLimpiar }) {
                 obtenerLista={onLimpiar} 
             />
             
-            {error && <p className="error-texto">{error}</p>}
-
-            {pokemon ? (
+            {error && <Error mensaje={error}/>}
+            
+            {loading && <Loading/>}
+            
+            {(!loading && !error && pokemon) ? (
                 <div className="tarjeta-datos-comparacion">
                     <img src={pokemon.sprites.front_default} alt={pokemon.name} />
                     <h3>{pokemon.name.toUpperCase()}</h3>

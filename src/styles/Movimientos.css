@@ -276,3 +276,55 @@
 .fila-loading .spinner-icono {
     font-size: 20px; 
 }
+
+.fila-error-contenedor {
+    grid-column: 1 / -1; 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 15px;
+    box-sizing: border-box;
+    background-color: rgba(227, 53, 13, 0.03); 
+    min-height: 40px;
+}
+
+.celda-nombre-error {
+    font-weight: bold;
+    color: #a0a0a0;
+}
+
+.fila-error-contenedor .error-contenedor {
+    padding: 0;
+    width: auto;
+    display: flex;
+}
+
+.fila-error-contenedor .error-tarjeta {
+    display: flex;
+    flex-direction: row; 
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    background-color: transparent;
+    border: none;                  
+    box-shadow: none;              
+    max-width: none;
+}
+
+.fila-error-contenedor .error-icono {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.fila-error-contenedor .error-titulo {
+    display: none;
+}
+
+.fila-error-contenedor .error-mensaje {
+    color: #e3350d; 
+    font-size: 0.88rem;
+    margin: 0;
+    font-weight: 500;
+    white-space: nowrap;
+}

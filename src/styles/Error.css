@@ -34,19 +34,3 @@
     font-size: 1rem;
     margin-bottom: 20px;
 }
-
-.btn-reintentar {
-    background-color: #E3350D;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
-
-.btn-reintentar:hover {
-    background-color: #b52a0a;
-}

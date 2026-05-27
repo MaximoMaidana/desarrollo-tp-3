@@ -1,6 +1,6 @@
 import "../styles/Error.css";
 
-function Error({ mensaje, elReintento }) {
+function Error({ mensaje }) {
     return (
         <div className="error-contenedor">
             <div className="error-tarjeta">

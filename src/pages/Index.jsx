@@ -4,6 +4,7 @@ import PokemonGrid from "../components/PokemonGrid"
 import SearchBar from "../components/SearchBar"
 import Paginacion from "../components/Paginacion"
 import Loading from "../components/Loading"
+import Error from "../components/Error"
 import "../styles/Index.css"
 
 function Index (){
@@ -64,7 +65,7 @@ function Index (){
             </div>
 
             {loading && (<Loading/>)}
-            {error && <p>{error}</p>}
+            {error && (<Error mensaje={error}/>)}
             {!loading && !error && (
                 <>
                     <Paginacion nextUrl={nextUrl} previousUrl={previousUrl} cambiarPagina={cambiarPagina}/>
