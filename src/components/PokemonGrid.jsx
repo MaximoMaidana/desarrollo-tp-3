@@ -1,7 +1,7 @@
 import PokemonCard from "./PokemonCard"
 
 function PokemonGrid({listaPokemon}){
-    console.log(listaPokemon)
+
     return(
         <div className="card-grid">
             {listaPokemon.length > 0 ? (
@@ -9,7 +9,7 @@ function PokemonGrid({listaPokemon}){
                     <PokemonCard key={pokemon.name} pokemon={pokemon}/>
                 )
             ): (
-                <p>No se encontraron mov</p>
+                <p>No se encontraron movimientos</p>
             )}
         </div>
     )

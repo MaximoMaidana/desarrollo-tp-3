@@ -3,7 +3,10 @@ import axios from "axios"
 import { useParams, useNavigate } from "react-router-dom"
 import TablaMovimientos from "../components/TablaMovimientos"
 import FiltroMovimientos from "../components/FiltroMovimientos"
+import Loading from "../components/Loading"
 import "../styles/Movimientos.css"
+import { traducir } from "../utils/traducir"
+
 
 function Movimientos (){
     const [pokemon, setPokemon] = useState(null)
@@ -13,23 +16,13 @@ function Movimientos (){
     const [metodo, setMetodo] = useState('level-up')
     const [movimientos, setMovimiento] = useState([])
     const { name } = useParams(); 
-    const navigate = useNavigate(); // Para que funcione el botón Volver si lo usás
+    const navigate = useNavigate();
 
-    // Función auxiliar para traducir los tipos en el header
-    const traducir = (tipo) => {
-        const tiposEsp = {
-            normal: "Normal", fighting: "Lucha", flying: "Volador", poison: "Veneno",
-            ground: "Tierra", rock: "Roca", bug: "Bicho", ghost: "Fantasma",
-            steel: "Acero", fire: "Fuego", water: "Agua", grass: "Planta",
-            electric: "Eléctrico", psychic: "Psíquico", ice: "Hielo",
-            dragon: "Dragón", dark: "Siniestro", fairy: "Hada"
-        };
-        return tiposEsp[tipo] || tipo;
-    };
+
 
     function obtenerPokemon(){
         setLoading(true)
-        setError(false)
+        setError(null)
         axios.get(`https://pokeapi.co/api/v2/pokemon/${name}`)
         .then((response) => {
             setLoading(false)
@@ -79,7 +72,7 @@ function Movimientos (){
 
     return(
         <div className="moves-container">
-            {loading && <div className="loading-global">Cargando datos del Pokémon...</div>}
+            {loading && <div className="loading-global"><Loading/></div>}
             {error && <div className="error-global">{error}</div>}
 
             {pokemon && !loading && (

@@ -2,22 +2,48 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import { traducir } from "../utils/traducir"
+import Loading from "./Loading";
 
 function PokemonCard ({pokemon}){
-    const [datosPokemon, setDatosPokemon] = useState(pokemon.types ? pokemon : null)
+    const [datosPokemon, setDatosPokemon] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
     
-    useEffect(()=>{
-        if(!datosPokemon && pokemon.url)
-        axios.get(`${pokemon.url}`)
-        .then((response)=>{
-            setDatosPokemon(response.data)
-        })
-    },[datosPokemon, pokemon.url])
+    useEffect(() => {
+        if (!pokemon.url) return;
 
-    if (!datosPokemon) {
-        return <div className="card">Cargando...</div>;
+        
+        setLoading(true);
+        setError(null);
+        setDatosPokemon(null);
+
+        axios.get(`${pokemon.url}`)
+            .then((response) => {
+                setLoading(false);
+                setDatosPokemon(response.data);
+            })
+            .catch((err) => {
+                setLoading(false);
+                setError("No se pudo cargar el Pokémon");
+                console.error("Error cargando tarjeta:", err);
+            });
+            
+    }, [pokemon.url]);
+
+    
+    if (loading) {
+        return (
+            <div className="card loading-card">
+                <Loading/>
+            </div>
+        );
     }
-    const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${datosPokemon.id}.png`;
+
+    
+    if (!datosPokemon) return null;
+
+    
+    const imgUrl = datosPokemon.sprites?.front_default || `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${datosPokemon.id}.png`;
     
     let idReal = datosPokemon.id;
 
@@ -41,12 +67,6 @@ function PokemonCard ({pokemon}){
                         </span>
                         )
                     })}
-                </div>
-
-                <div className="card-footer">
-                    <Link to={`/pokemon/${datosPokemon.name}/movimientos`} className="moves-link">
-                        movimientos
-                    </Link>
                 </div>
             </div>
         </Link>
