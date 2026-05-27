@@ -108,7 +108,8 @@ function NodoEvolucion({ nodo, nombrePokemonActual, regionActiva }) {
 
 function CadenaEvolutiva({ urlEspecie, nombrePokemonActual }) {
     const [arbolEvolutivo, setArbolEvolutivo] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null)
 
     // DETERMINAR LA REGIÓN UNA SOLA VEZ AL INICIO PARA TODA LA CADENA
     let regionActiva = null;
@@ -128,24 +129,30 @@ function CadenaEvolutiva({ urlEspecie, nombrePokemonActual }) {
 
     useEffect(() => {
         if (!urlEspecie) return;
-
         setLoading(true);
+        setError(null)
         axios.get(urlEspecie)
             .then((resEspecie) => {
                 const urlCadena = resEspecie.data.evolution_chain.url;
                 return axios.get(urlCadena);
             })
             .then((resCadena) => {
+                setLoading(false);
                 setArbolEvolutivo(resCadena.data.chain);
-                setLoading(false);
             })
-            .catch((error) => {
-                console.error("Error al cargar la estructura evolutiva:", error);
+            .catch((err) => {
                 setLoading(false);
+                setError("Error al cargar la estructura evolutiva");
             });
     }, [urlEspecie, nombrePokemonActual]);
 
-    if (loading) return <p className="cargando-texto">Cargando árbol evolutivo...</p>;
+    if (loading) {
+        return <Loading/>;
+    }
+
+    if(error){
+        return <Error mensaje={error}/>
+    }
 
     return (
         <div className="seccion-evoluciones">

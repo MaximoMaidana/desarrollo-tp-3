@@ -9,29 +9,31 @@ import CadenaEvolutiva from "../components/CadenaEvolutiva.jsx";
 import Loading from "../components/Loading.jsx";
 import SelectorVariantes from "../components/SelectorVariantes.jsx";
 import "../styles/PokemonDetalle.css";
+import Error from "../components/Error.jsx";
 function PokemonDetalle() {
     const { name } = useParams(); //lee :name de la url
     const [pokemonData, setPokemonData] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null)
 
     useEffect(() => {
+        setLoading(true)
+        setError(null)
         axios.get(`${URL_BASE_API}/${name}`)
             .then((response) => {
+                setLoading(false);
                 setPokemonData(response.data);
             })
-            .catch((error) => {
-                console.error("Error obteniendo datos del Pokemon: ", error);
-                
-            })
-            .finally(() => {
+            .catch((err) => {
                 setLoading(false);
-            });
+                setError("Error obteniendo datos del Pokemon");
+            })
 
     }, [name]);
 
     if (loading) return <div className="loading"><Loading/></div>;
-    if (!pokemonData) return <div className="error">Pokémon no encontrado</div>;
-    
+    if (error) return <div className="error"><Error mensaje={error}/></div>;
+    if (!pokemonData) return null;
     
     return(
         <div className="detalle-pokemon">
@@ -44,7 +46,6 @@ function PokemonDetalle() {
                 {/* Data Blocks */}
                 <div className="columna-izquierda">
                     <StatsBlock stats={pokemonData.stats} />
-                    
                     
                     <DatosEntrenamiento
                         experienciaBase={pokemonData.base_experience} 

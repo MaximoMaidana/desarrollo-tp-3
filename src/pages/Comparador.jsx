@@ -4,6 +4,7 @@ import axios from "axios";
 import { URL_BASE_API } from "../utils/constantes";
 import { traducir } from "../utils/traducir";
 import ComparadorCard from "../components/ComparadorCard";
+import "../styles/Comparador.css"
 
 function Comparador() {
     const [searchParams] = useSearchParams();
@@ -14,37 +15,56 @@ function Comparador() {
 
     const [errorA, setErrorA] = useState(null);
     const [errorB, setErrorB] = useState(null);
+    
+    const [loadingA, setLoadingA] = useState(false)
+    const [loadingB, setLoadingB] = useState(false)
+
 
     useEffect(() => {
         if (poke1Param) {
+            setLoadingA(true)
+            setErrorA(null);
             axios.get(`${URL_BASE_API}/${poke1Param.toLowerCase()}`)
                 .then((res) => {
+                    setLoadingA(false)
                     setPokemonA(res.data);
-                    setErrorA(null);
                 })
-                .catch(() => setErrorA("No se pudo cargar el Pokémon inicial."));
+                .catch(() => {
+                    setLoadingA(false)
+                    setErrorA("No se pudo cargar el Pokémon inicial.")
+                })
         }
     }, [poke1Param]);
 
     const ejecutarBusqueda = (nombre, slot) => {
+        if(slot === 'A'){
+            setLoadingA(true)
+        }else{
+            setLoadingB(true)
+        }
         axios.get(`${URL_BASE_API}/${nombre.toLowerCase().trim()}`)
             .then((res) => {
                 if (slot === "A") {
+                    setLoadingA(false);
                     setPokemonA(res.data);
                     setErrorA(null);
                 } else {
+                    setLoadingB(false);
                     setPokemonB(res.data);
                     setErrorB(null);
                 }
             })
             .catch(() => {
+                setLoadingA(false)
                 if (slot === "A") {
-                setPokemonA(null);
-                setErrorA("Pokémon no encontrado.");
-            } else {
-                setPokemonB(null);
-                setErrorB("Pokémon no encontrado.");
-            }
+                    setLoadingA(false)
+                    setPokemonA(null);
+                    setErrorA("Pokémon no encontrado.");
+                } else {
+                    setLoadingB(false)
+                    setPokemonB(null);
+                    setErrorB("Pokémon no encontrado.");
+                }
             });
     };
 
@@ -59,14 +79,14 @@ function Comparador() {
     return (
         <div className="pagina-comparador">
             <header className="encabezado-comparador">
-                <Link to="/" className="btn-volver">⬅ Volver al Catálogo</Link>
                 <h2>Comparación</h2>
             </header>
 
             <div className="rejilla-comparativa">
                 <ComparadorCard 
                     pokemon={pokemonA} 
-                    error={errorA} 
+                    error={errorA}
+                    loading={loadingA} 
                     slotLabel="A" 
                     onBuscar={(nombre) => ejecutarBusqueda(nombre, "A")} 
                     onLimpiar={() => { setPokemonA(null); setErrorA(null); }}
@@ -121,7 +141,8 @@ function Comparador() {
 
                 <ComparadorCard 
                     pokemon={pokemonB} 
-                    error={errorB} 
+                    error={errorB}
+                    loading={loadingB} 
                     slotLabel="B" 
                     onBuscar={(nombre) => ejecutarBusqueda(nombre, "B")}
                     onLimpiar={() => { setPokemonB(null); setErrorB(null); }}

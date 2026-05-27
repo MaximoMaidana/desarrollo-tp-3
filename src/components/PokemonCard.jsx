@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import { traducir } from "../utils/traducir"
 import Loading from "./Loading";
+import Error from "./Error";
 
 function PokemonCard ({pokemon}){
     const [datosPokemon, setDatosPokemon] = useState(pokemon.types ? pokemon : null);

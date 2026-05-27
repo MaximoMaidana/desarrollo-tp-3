@@ -24,7 +24,7 @@ function SelectorVariantes({ urlEspecie, nombrePokemonActual }) {
                 setVariedades(variedadesFiltradas);
             })
             .catch((err) => {
-                console.error("Error cargando formas alternativas:", err);
+                console.error("Error cargando formas alternativas");
             });
     }, [urlEspecie, nombrePokemonActual]);
 

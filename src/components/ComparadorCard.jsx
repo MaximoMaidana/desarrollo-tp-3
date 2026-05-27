@@ -31,12 +31,16 @@ function ComparadorCard({ pokemon, error, onBuscar, slotLabel, onLimpiar }) {
                     <img src={pokemon.sprites.front_default} alt={pokemon.name} />
                     <h3>{pokemon.name.toUpperCase()}</h3>
                     
-                    <div className="tipos-grupo">
-                        {pokemon.types.map(t => (
-                            <span key={t.type.name} className="pildora-tipo">
-                                {traducir(t.type.name)}
+
+
+                    <div className="card-tipos">
+                        {pokemon.types.map((item) =>{
+                            return (
+                            <span key={item.type.name} className={`tipo-badge ${item.type.name}`}>
+                                {traducir(item.type.name)}
                             </span>
-                        ))}
+                            )
+                        })}
                     </div>
 
                     {/* Efectividad defensiva */}
