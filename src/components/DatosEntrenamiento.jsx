@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import ItemHabilidad from "./ItemHabilidad";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
-function DatosEntrenamiento({ experienciaBase, habilidades }) {
+function DatosEntrenamiento({ experienciaBase, habilidades, nombrePokemon }) {
     const [habilidadesTraducidas, setHabilidadesTraducidas] = useState([]);
     const [loading, setloading] = useState(true);
 
@@ -89,6 +90,17 @@ function DatosEntrenamiento({ experienciaBase, habilidades }) {
                     </ul>
                 )}
             </div>
+            {nombrePokemon && (
+                <div className="footer-perfil-entrenamiento">
+                    <hr className="separador-perfil" />
+                    <Link 
+                        to={`/pokemon/${nombrePokemon.toLowerCase()}/movimientos`} 
+                        className="btn-ver-movimientos"
+                    >
+                        Movimientos
+                    </Link>
+                </div>
+            )}
         </div>
     );
 }
