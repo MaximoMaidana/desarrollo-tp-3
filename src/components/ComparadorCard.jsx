@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { traducir } from "../utils/traducir";
-import { obtenerPerfilDefensivo } from "../utils/tablaTipos"; // <-- Updated import
-
-function ComparadorCard({ pokemon, error, onBuscar, slotLabel }) {
-    const [busqueda, setBusqueda] = useState("");
+import { obtenerPerfilDefensivo } from "../utils/tablaTipos";
+import SearchBar from "./SearchBar";
+function ComparadorCard({ pokemon, error, onBuscar, slotLabel, onLimpiar }) {
+  
 
     const manejarEnvio = (e) => {
         e.preventDefault();
@@ -15,17 +15,14 @@ function ComparadorCard({ pokemon, error, onBuscar, slotLabel }) {
         ? obtenerPerfilDefensivo(pokemon.types) 
         : { debilidades: [], resistencias: [], inmunidades: [] };
 
+
+    
     return (
         <div className="columna-pokemon">
-            <form onSubmit={manejarEnvio} className="caja-busqueda-slot">
-                <input 
-                    type="text" 
-                    placeholder={`Buscar Pokémon ${slotLabel}...`} 
-                    value={busqueda}
-                    onChange={(e) => setBusqueda(e.target.value)}
-                />
-                <button type="submit">Buscar</button>
-            </form>
+            <SearchBar 
+                obtenerPokemon={onBuscar} 
+                obtenerLista={onLimpiar} 
+            />
             
             {error && <p className="error-texto">{error}</p>}
 
