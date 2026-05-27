@@ -5,7 +5,7 @@ import { traducir } from "../utils/traducir"
 import Loading from "./Loading";
 
 function PokemonCard ({pokemon}){
-    const [datosPokemon, setDatosPokemon] = useState(null);
+    const [datosPokemon, setDatosPokemon] = useState(pokemon.types ? pokemon : null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     

@@ -8,7 +8,7 @@ import DatosEntrenamiento from "../components/DatosEntrenamiento.jsx";
 import CadenaEvolutiva from "../components/CadenaEvolutiva.jsx";
 import Loading from "../components/Loading.jsx";
 import SelectorVariantes from "../components/SelectorVariantes.jsx";
-import "../styles/CadenaEvolutiva.css";
+import "../styles/PokemonDetalle.css";
 function PokemonDetalle() {
     const { name } = useParams(); //lee :name de la url
     const [pokemonData, setPokemonData] = useState(null);
