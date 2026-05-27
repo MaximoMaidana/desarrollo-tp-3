@@ -1,6 +1,4 @@
-/* ==========================================
-   LAYOUT PRINCIPAL (3 COLUMNAS)
-   ========================================== */
+@import url('./variables.css');
 
 .pagina-comparador {
     max-width: 1400px;
@@ -38,10 +36,6 @@
 }
 
 
-/* ==========================================
-   COLUMNAS EXTREMAS (ComparadorCard)
-   ========================================== */
-
 .columna-pokemon {
     background-color: #242424;
     border-radius: 12px;
@@ -73,7 +67,6 @@
     font-weight: 800;
 }
 
-/* Slot disponible / ranura vacía */
 .ranura-vacia {
     border: 2px dashed #3e3e3e;
     border-radius: 10px;
@@ -89,10 +82,6 @@
     transition: all 0.3s ease;
 }
 
-
-/* ==========================================
-   NUEVO CONTENEDOR DE AFINIDADES (DEBILIDADES)
-   ========================================== */
 
 .bloque-afinidad-elemental {
     width: 100%;
@@ -163,7 +152,8 @@
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
     box-shadow: 0 3px 6px rgba(0,0,0,0.3);
 }
-tipo-badge.fire { background-color: var(--tipo-fuego); }
+
+.tipo-badge.fire { background-color: var(--tipo-fuego); }
 .tipo-badge.water { background-color: var(--tipo-agua); }
 .tipo-badge.grass { background-color: var(--tipo-planta); }
 .tipo-badge.psychic { background-color: var(--tipo-psiquico); }
@@ -184,10 +174,6 @@ tipo-badge.fire { background-color: var(--tipo-fuego); }
 .tipo-badge.flying { background: linear-gradient(180deg, var(--tipo-volador-1) 50%, var(--tipo-volador-2) 50%); color: var(--pokedex-gris-texto); }
 .tipo-badge.ground { background: linear-gradient(180deg, var(--tipo-tierra-1) 50%, var(--tipo-tierra-2) 50%); color: var(--pokedex-gris-texto); }
 
-
-/* ==========================================
-   COLUMNA CENTRAL - REFACTORIZACIÓN DE CELDAS
-   ========================================== */
 
 .columna-matriz-metricas {
     background-color: #1e1e1e;
@@ -220,7 +206,6 @@ tipo-badge.fire { background-color: var(--tipo-fuego); }
     font-weight: 700;
 }
 
-/* Alineación simétrica de encabezados */
 .tabla-matriz-comparativa th:nth-child(1) { text-align: center; width: 30%; }
 .tabla-matriz-comparativa th:nth-child(2) { text-align: center; width: 40%; }
 .tabla-matriz-comparativa th:nth-child(3) { text-align: center; width: 30%; }
@@ -232,10 +217,9 @@ tipo-badge.fire { background-color: var(--tipo-fuego); }
     font-weight: 700;
 }
 
-/* FIX LAST-CHILD: Eliminamos la alineación rígida a los extremos */
 .tabla-matriz-comparativa td:first-child {
     border-radius: 6px 0 0 6px;
-    text-align: center; /* Cambiado a centrado para equilibrar la caja */
+    text-align: center; 
 }
 
 .tabla-matriz-comparativa td:nth-child(2) {
@@ -251,17 +235,15 @@ tipo-badge.fire { background-color: var(--tipo-fuego); }
 
 .tabla-matriz-comparativa td:last-child {
     border-radius: 0 6px 6px 0;
-    text-align: center; /* Cambiado de right a center para evitar desbordes */
+    text-align: center; 
 }
 
-/* Efecto ganador equilibrado */
 .tabla-matriz-comparativa td.celda-ganador {
     background-color: #16401d; 
     color: #3bf05a;            
     text-shadow: 0 0 6px rgba(59, 240, 90, 0.4);
 }
 
-/* Fila de Totales (BST) */
 .fila-total-bst td {
     background-color: #2e2e2e !important;
     font-size: 1.15rem;
@@ -273,17 +255,3 @@ tipo-badge.fire { background-color: var(--tipo-fuego); }
     color: #ffffff !important;
 }
 
-
-/* ==========================================
-   RESPONSIVE DESIGN
-   ========================================== */
-
-@media (max-width: 1024px) {
-    .rejilla-comparativa {
-        grid-template-columns: 1fr;
-    }
-    
-    .columna-matriz-metricas {
-        grid-row: 2;
-    }
-}
