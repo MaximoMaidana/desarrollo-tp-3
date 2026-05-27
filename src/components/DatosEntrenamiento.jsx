@@ -99,6 +99,14 @@ function DatosEntrenamiento({ experienciaBase, habilidades, nombrePokemon }) {
                     >
                         Movimientos
                     </Link>
+                    <Link 
+                        to={`/comparador?poke1=${nombrePokemon.toLowerCase()}`} 
+                        className="btn-comparar-contextual"
+                    >
+                        Comparar este Pokemon
+                    </Link>
+
+                
                 </div>
             )}
         </div>
