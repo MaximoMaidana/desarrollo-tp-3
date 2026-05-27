@@ -1,0 +1,20 @@
+/* Flexbox aligns the current card and its branches horizontally */
+.nodo-evolucion-contenedor {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Stacks branches vertically if a single Pokémon has multiple choices */
+.contenedor-hijos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Aligns the arrow neatly next to the stacked branches */
+.ramas-evolutivas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
