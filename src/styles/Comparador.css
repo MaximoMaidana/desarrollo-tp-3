@@ -1,0 +1,257 @@
+@import url('./variables.css');
+
+.pagina-comparador {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    color: #ffffff;
+    font-family: system-ui, sans-serif;
+}
+
+
+.encabezado-comparador {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    margin-bottom: 35px;
+    border-bottom: 2px solid #2e2e2e;
+    padding-bottom: 20px;
+    min-height: 50px;
+}
+
+.encabezado-comparador h2 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.rejilla-comparativa {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+
+.columna-pokemon {
+    background-color: #242424;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tarjeta-datos-comparacion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.tarjeta-datos-comparacion img {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    filter: drop-shadow(0px 6px 12px rgba(0, 0, 0, 0.6));
+}
+
+.tarjeta-datos-comparacion h3 {
+    margin: 12px 0;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.ranura-vacia {
+    border: 2px dashed #3e3e3e;
+    border-radius: 10px;
+    height: 340px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #555555;
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+
+.bloque-afinidad-elemental {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: linear-gradient(145deg, #181818 0%, #1c1c1c 100%);
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #2d2d2d;
+    box-sizing: border-box;
+}
+
+.grupo-afinidad h5 {
+    margin: 0 0 10px 0;
+    font-size: 0.8rem;
+    color: #888888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+.contenedor-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.badge-tipo {
+    font-size: 0.72rem;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.badge-tipo sub {
+    font-size: 0.6rem;
+    opacity: 0.9;
+    font-weight: bold;
+}
+
+.debilidad { background-color: #3d1313; color: #ff9494; border: 1px solid #732424; }
+.resistencia { background-color: #113011; color: #94ff94; border: 1px solid #205c20; }
+.inmunidad { background-color: #262626; color: #ffffff; border: 1px solid #4a4a4a; }
+.texto-vacio { color: #444444; margin: 0; font-size: 0.85rem; font-style: italic; }
+
+
+/* ==========================================
+   COLORES DE LAS PÍLDORAS DE TIPO
+   ========================================== */
+
+.tipos-grupo {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.pildora-tipo {
+    padding: 5px 16px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+
+.tipo-badge.fire { background-color: var(--tipo-fuego); }
+.tipo-badge.water { background-color: var(--tipo-agua); }
+.tipo-badge.grass { background-color: var(--tipo-planta); }
+.tipo-badge.psychic { background-color: var(--tipo-psiquico); }
+.tipo-badge.dark { background-color: var(--tipo-siniestro); }
+.tipo-badge.normal { background-color: var(--tipo-normal); }
+.tipo-badge.fighting { background-color: var(--tipo-lucha); }
+.tipo-badge.poison { background-color: var(--tipo-veneno); }
+.tipo-badge.rock { background-color: var(--tipo-roca); }
+.tipo-badge.bug { background-color: var(--tipo-bicho); }
+.tipo-badge.ghost { background-color: var(--tipo-fantasma); }
+
+.tipo-badge.electric { background-color: var(--tipo-electrico); color: var(--pokedex-gris-texto); }
+.tipo-badge.ice { background-color: var(--tipo-hielo); color: var(--pokedex-gris-texto); }
+.tipo-badge.fairy { background-color: var(--tipo-hada); color: var(--pokedex-gris-texto); }
+.tipo-badge.steel { background-color: var(--tipo-acero); color: var(--pokedex-gris-texto); }
+
+.tipo-badge.dragon { background: linear-gradient(180deg, var(--tipo-dragon-1) 50%, var(--tipo-dragon-2) 50%); }
+.tipo-badge.flying { background: linear-gradient(180deg, var(--tipo-volador-1) 50%, var(--tipo-volador-2) 50%); color: var(--pokedex-gris-texto); }
+.tipo-badge.ground { background: linear-gradient(180deg, var(--tipo-tierra-1) 50%, var(--tipo-tierra-2) 50%); color: var(--pokedex-gris-texto); }
+
+
+.columna-matriz-metricas {
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.indicacion-vacia {
+    color: #777777;
+    text-align: center;
+    padding: 50px 20px;
+    font-style: italic;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.tabla-matriz-comparativa {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.tabla-matriz-comparativa th {
+    color: #777777;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.tabla-matriz-comparativa th:nth-child(1) { text-align: center; width: 30%; }
+.tabla-matriz-comparativa th:nth-child(2) { text-align: center; width: 40%; }
+.tabla-matriz-comparativa th:nth-child(3) { text-align: center; width: 30%; }
+
+.tabla-matriz-comparativa td {
+    background-color: #272727;
+    padding: 12px 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.tabla-matriz-comparativa td:first-child {
+    border-radius: 6px 0 0 6px;
+    text-align: center; 
+}
+
+.tabla-matriz-comparativa td:nth-child(2) {
+    text-align: center;
+    background-color: #1c1c1c; 
+    color: #999999;
+    font-size: 0.82rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    border-left: 1px solid #242424;
+    border-right: 1px solid #242424;
+}
+
+.tabla-matriz-comparativa td:last-child {
+    border-radius: 0 6px 6px 0;
+    text-align: center; 
+}
+
+.tabla-matriz-comparativa td.celda-ganador {
+    background-color: #16401d; 
+    color: #3bf05a;            
+    text-shadow: 0 0 6px rgba(59, 240, 90, 0.4);
+}
+
+.fila-total-bst td {
+    background-color: #2e2e2e !important;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.fila-total-bst td.celda-nombre-stat {
+    background-color: #141414 !important;
+    color: #ffffff !important;
+}
+
