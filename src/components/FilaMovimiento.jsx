@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
 import { traducir } from "../utils/traducir"
+import Loading from "./Loading"
 
 
 function FilaMovimiento({movimiento, version, metodo}){
@@ -11,7 +12,7 @@ function FilaMovimiento({movimiento, version, metodo}){
 
     function obtenerInfoExtra() {
         setLoading(true)
-        setError(false)
+        setError(null)
         axios.get(`${movimiento.move.url}`)
         .then((response)=>{
             setLoading(false)
@@ -19,7 +20,7 @@ function FilaMovimiento({movimiento, version, metodo}){
         })
         .catch(err=>{
             setLoading(false)
-            setError("No se pudieron cargar los infoExtra del Movimiento")
+            setError("No se pudo cargar la información del Movimiento")
         })
     }
 
@@ -33,7 +34,7 @@ function FilaMovimiento({movimiento, version, metodo}){
     return (
         <li className="fila-movimiento">
             {loading ? (
-                <div className="fila-loading">Cargando datos...</div>
+                <div className="fila-loading"><Loading/></div>
             ) : (
 
             <>

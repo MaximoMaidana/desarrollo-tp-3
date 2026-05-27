@@ -206,20 +206,13 @@ html, body {
     text-align: center;
 }
 
-.moves-link {
-    text-decoration: none;
-    color: var(--pokedex-rojo); 
-    font-weight: bold;
-    font-size: 0.9rem;
-    padding: 8px 15px;
-    border-radius: 5px;
-    transition: background-color 0.2s, color 0.2s;
-    display: inline-block;
-}
-
-.moves-link:hover {
-    background-color: var(--pokedex-rojo);
-    color: var(--pokedex-blanco);
+.card.loading-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 310px; 
+    cursor: wait;
 }
 
 /* Colores por tipos*/
@@ -244,23 +237,6 @@ html, body {
 .tipo-badge.flying { background: linear-gradient(180deg, var(--tipo-volador-1) 50%, var(--tipo-volador-2) 50%); color: var(--pokedex-gris-texto); }
 .tipo-badge.ground { background: linear-gradient(180deg, var(--tipo-tierra-1) 50%, var(--tipo-tierra-2) 50%); color: var(--pokedex-gris-texto); }
 
-/* Textos de carga y error */
-.loading, 
-.error {
-    text-align: center;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--pokedex-blanco);
-    margin: 40px 0;
-}
-.empty{
-    grid-column: 1 / -1; 
-    text-align: center;
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: var(--pokedex-blanco);
-    padding: 40px;
-}
 
 /*Personalizacion Scroll*/
 

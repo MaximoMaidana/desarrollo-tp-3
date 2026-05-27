@@ -6,6 +6,7 @@ import StatsBlock from "../components/StatsBlock.jsx";
 import PokemonPerfil from "../components/PokemonPerfil.jsx";
 import DatosEntrenamiento from "../components/DatosEntrenamiento.jsx";
 import CadenaEvolutiva from "../components/CadenaEvolutiva.jsx";
+import Loading from "../components/Loading.jsx";
 import SelectorVariantes from "../components/SelectorVariantes.jsx";
 import "../styles/CadenaEvolutiva.css";
 function PokemonDetalle() {
@@ -28,7 +29,7 @@ function PokemonDetalle() {
 
     }, [name]);
 
-    if (loading) return <div className="loading">Cargando detalles...</div>;
+    if (loading) return <div className="loading"><Loading/></div>;
     if (!pokemonData) return <div className="error">Pokémon no encontrado</div>;
     
     
