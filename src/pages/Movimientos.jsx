@@ -6,6 +6,7 @@ import FiltroMovimientos from "../components/FiltroMovimientos"
 import Loading from "../components/Loading"
 import "../styles/Movimientos.css"
 import { traducir } from "../utils/traducir"
+import Error from "../components/Error"
 
 
 function Movimientos (){
@@ -73,7 +74,7 @@ function Movimientos (){
     return(
         <div className="moves-container">
             {loading && <div className="loading-global"><Loading/></div>}
-            {error && <div className="error-global">{error}</div>}
+            {error && <div className="error-global"><Error mensaje={error}/></div>}
 
             {pokemon && !loading && (
                 <>

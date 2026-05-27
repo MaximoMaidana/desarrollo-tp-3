@@ -3,23 +3,25 @@ import ItemHabilidad from "./ItemHabilidad";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import Loading from "./Loading";
+import Error from "./Error";
 
 function DatosEntrenamiento({ experienciaBase, habilidades, nombrePokemon }) {
     const [habilidadesTraducidas, setHabilidadesTraducidas] = useState([]);
-    const [loading, setloading] = useState(true);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null)
 
     useEffect(() => {
         if (!habilidades || habilidades.length === 0) return;
 
-        setloading(true);
-
+        setLoading(true);
+        setError(null)
         const promesas = habilidades.map((item) => axios.get(item.ability.url));
 
         // Ejecuta en paralelo
         Promise.all(promesas)
             .then((respuestas) => {
                 const datosFormateados = respuestas.map((respuesta, indice) => {
-                    
+                    setLoading(false)
                     const datosAPI = respuesta.data;
                     const nombresPorIdioma = datosAPI.names;
                     
@@ -52,14 +54,14 @@ function DatosEntrenamiento({ experienciaBase, habilidades, nombrePokemon }) {
                         esOculta: habilidades[indice].is_hidden,
                         descripcionEsp: descripcionFinal, 
                     };
+
                 });
 
                 setHabilidadesTraducidas(datosFormateados);
-                setloading(false);
             })
-            .catch((error) => {
-                console.error("Error al traducir las habilidades:", error);
+            .catch((err) => {
                 setloading(false);
+                setError("Error al traducir las habilidades")
             });
     }, [habilidades]);
     
@@ -77,7 +79,9 @@ function DatosEntrenamiento({ experienciaBase, habilidades, nombrePokemon }) {
             <div className="grupo-info-perfil">
                 <h4>Habilidades</h4>
                 {loading ? (
-                    <p className="cargando-texto"><Loading/></p>
+                    <Loading/>
+                ) : error ? (
+                    <Error mensaje={error}/>
                 ) : (
                     <ul className="lista-habilidades">
                         {habilidadesTraducidas.map((hab) => (
