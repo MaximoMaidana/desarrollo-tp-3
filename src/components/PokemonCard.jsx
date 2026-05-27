@@ -6,7 +6,7 @@ import Loading from "./Loading";
 import Error from "./Error";
 
 function PokemonCard ({pokemon}){
-    const [datosPokemon, setDatosPokemon] = useState(null);
+    const [datosPokemon, setDatosPokemon] = useState(pokemon.types ? pokemon : null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     

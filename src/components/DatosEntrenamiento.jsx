@@ -110,9 +110,8 @@ function DatosEntrenamiento({ experienciaBase, habilidades, nombrePokemon }) {
                     >
                         Comparar este Pokemon
                     </Link>
-
-                
                 </div>
+                
             )}
         </div>
     );
