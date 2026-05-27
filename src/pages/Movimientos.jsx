@@ -3,6 +3,7 @@ import axios from "axios"
 import { useParams, useNavigate } from "react-router-dom"
 import TablaMovimientos from "../components/TablaMovimientos"
 import FiltroMovimientos from "../components/FiltroMovimientos"
+import Loading from "../components/Loading"
 import "../styles/Movimientos.css"
 import { traducir } from "../utils/traducir"
 
@@ -21,7 +22,7 @@ function Movimientos (){
 
     function obtenerPokemon(){
         setLoading(true)
-        setError(false)
+        setError(null)
         axios.get(`https://pokeapi.co/api/v2/pokemon/${name}`)
         .then((response) => {
             setLoading(false)
@@ -71,7 +72,7 @@ function Movimientos (){
 
     return(
         <div className="moves-container">
-            {loading && <div className="loading-global">Cargando datos del Pokémon...</div>}
+            {loading && <div className="loading-global"><Loading/></div>}
             {error && <div className="error-global">{error}</div>}
 
             {pokemon && !loading && (

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { URL_BASE_API } from "../utils/constantes";
 import PokemonCard from "./PokemonCard";
+import Loading from "./Loading";
 
 function NodoEvolucion({ nodo, nombrePokemonActual }) {
     if (!nodo) return null;
@@ -78,7 +79,7 @@ function CadenaEvolutiva({ urlEspecie, nombrePokemonActual }) {
     }, [urlEspecie]);
 
     if (loading) {
-        return <p className="cargando-texto">Cargando árbol evolutivo...</p>;
+        return <p className="cargando-texto"><Loading/></p>;
     }
 
     return (
