@@ -6,6 +6,7 @@ import StatsBlock from "../components/StatsBlock.jsx";
 import PokemonPerfil from "../components/PokemonPerfil.jsx";
 import DatosEntrenamiento from "../components/DatosEntrenamiento.jsx";
 import CadenaEvolutiva from "../components/CadenaEvolutiva.jsx";
+import "../styles/CadenaEvolutiva.css";
 function PokemonDetalle() {
     const { name } = useParams(); //lee :name de la url
     const [pokemonData, setPokemonData] = useState(null);
