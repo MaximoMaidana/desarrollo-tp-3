@@ -56,7 +56,7 @@ function PokemonDetalle() {
 
             {/* Evolución */}
             <div className="evolution-section">
-                <CadenaEvolutiva urlEspecie={pokemonData.species.url} nombrePokemonActual={pokemonData.name} />
+                <p>Proximamente</p>
 
             </div>
         </div>
