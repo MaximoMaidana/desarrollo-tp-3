@@ -4,6 +4,7 @@ import axios from "axios";
 import { URL_BASE_API } from "../utils/constantes";
 import { traducir } from "../utils/traducir";
 import ComparadorCard from "../components/ComparadorCard";
+import "../styles/Comparador.css"
 
 function Comparador() {
     const [searchParams] = useSearchParams();
@@ -78,7 +79,6 @@ function Comparador() {
     return (
         <div className="pagina-comparador">
             <header className="encabezado-comparador">
-                <Link to="/" className="btn-volver">⬅ Volver al Catálogo</Link>
                 <h2>Comparación</h2>
             </header>
 
