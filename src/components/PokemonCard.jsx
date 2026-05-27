@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
-import traducciones from '../utils/traducciones'
+import { traducir } from "../utils/traducir"
 
 function PokemonCard ({pokemon}){
     const [datosPokemon, setDatosPokemon] = useState(pokemon.types ? pokemon : null)
@@ -35,11 +35,9 @@ function PokemonCard ({pokemon}){
                 
                 <div className="card-tipos">
                     {datosPokemon.types.map((item) =>{
-                        const tipoIngles = item.type.name
-                        const tipoEspanol = traducciones[tipoIngles] || tipoIngles
                         return (
-                        <span key={tipoIngles} className={`tipo-badge ${tipoIngles}`}>
-                            {tipoEspanol}
+                        <span key={item.type.name} className={`tipo-badge ${item.type.name}`}>
+                            {traducir(item.type.name)}
                         </span>
                         )
                     })}

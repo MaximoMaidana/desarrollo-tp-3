@@ -25,6 +25,11 @@ const traducciones = {
     "special-attack": "At. Especial",
     "special-defense": "Def. Especial",
     speed: "Velocidad",
+
+    //Tipos ataques
+    physical: "Físico",
+    special: "Especial",
+    status: "Estado",
 };
 
 export default traducciones;
