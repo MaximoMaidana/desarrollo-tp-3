@@ -13,7 +13,7 @@ function Navegador (){
                 <HomeIcon />
             </NavLink>
             <NavLink
-                to="/comparar"
+                to="/comparador"
                 className={({ isActive }) => `nav-item nav-comparar ${isActive ? "active" : ""}`}
             >
                 Comparar
