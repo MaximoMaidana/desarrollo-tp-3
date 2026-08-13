@@ -25,7 +25,6 @@
     align-items: start;
 }
 
-
 .tarjeta-detalle {
     background-color: var(--pokedex-gris-card);
     border: 2px solid var(--pokedex-gris-borde);
@@ -356,6 +355,15 @@
     margin-top: 10px;
 }
 
+.seccion-evoluciones h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--pokedex-rojo);
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
 .vista-arbol-evolutivo {
     display: flex;
     justify-content: center;
@@ -389,7 +397,6 @@
     font-weight: bold;
 }
 
-
 .tarjeta-actual .card {
     min-width: 180px; 
     max-width: 220px;
@@ -401,7 +408,7 @@
    ========================================================================== */
 @media (max-width: 850px) {
     .cuerpo-detalle-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* Apila las columnas en vertical */
     }
     
     .contenedor-selector-variantes {
@@ -446,8 +453,6 @@
     background-color: var(--pokedex-rojo-oscuro);
     transform: translateY(-2px);
 }
-
-
 
 .columna-derecha {
     display: flex;
