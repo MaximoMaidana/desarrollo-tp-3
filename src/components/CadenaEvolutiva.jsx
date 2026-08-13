@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { URL_BASE_API } from "../utils/constantes";
 import PokemonCard from "./PokemonCard";
-
+import Loading from "./Loading";
 //DICCIONARIO RESOLUTOR: Convierte los nombres base en los nombres exactos que exige la API
 function resolverNombreAPI(nombreBase, region, nombreActual) {
     // Si el nombre actual de la página contiene la raíz, respetamos la variante del usuario

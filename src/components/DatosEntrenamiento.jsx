@@ -98,18 +98,14 @@ function DatosEntrenamiento({ experienciaBase, habilidades, nombrePokemon }) {
             {nombrePokemon && (
                 <div className="footer-perfil-entrenamiento">
                     <hr className="separador-perfil" />
-                    <Link 
-                        to={`/pokemon/${nombrePokemon.toLowerCase()}/movimientos`} 
-                        className="btn-ver-movimientos"
-                    >
-                        Movimientos
-                    </Link>
-                    <Link 
-                        to={`/comparador?poke1=${nombrePokemon.toLowerCase()}`} 
-                        className="btn-comparar-contextual"
-                    >
-                        Comparar este Pokemon
-                    </Link>
+                    <div className="grupo-botones-accion">                        
+                        <Link to={`/pokemon/${nombrePokemon}/movimientos`} className="btn-ver-movimientos">
+                            Movimientos
+                        </Link>
+                        <Link to={`/comparador?poke1=${nombrePokemon}`} className="btn-comparar">
+                            ⚔️ Comparar este Pokémon
+                        </Link>
+                    </div>
                 </div>
                 
             )}

@@ -26,22 +26,25 @@ function GaleriaSprites({ sprites, nombre }) {
     };
 
     return (
-        <div className="carrusel-sprites">
+        <div className="galeria-sprites">
             <div className="visor-imagen">
                 <img 
+                    className="sprite-principal"
                     src={listaDeImagenes[indiceActual].url} 
                     alt={`${nombre} - ${listaDeImagenes[indiceActual].label}`} 
                 />
-                <span className="etiqueta-imagen">{listaDeImagenes[indiceActual].label}</span>
+                <p style={{ color: "var(--pokedex-label-mutado)", fontSize: "0.9rem", textAlign: "center", marginTop: "5px" }}>
+                    {listaDeImagenes[indiceActual].label}
+                </p>
             </div>
             
             {listaDeImagenes.length > 1 && (
-                <div className="controles-carrusel">
-                    <button onClick={irAlAnterior}>◀</button>
+                <div className="controles-galeria">
+                    <button className="btn-galeria" onClick={irAlAnterior}>◀</button>
                     <span className="contador-carrusel">
                         {indiceActual + 1} / {listaDeImagenes.length}
                     </span>
-                    <button onClick={irAlSiguiente}>▶</button>
+                    <button className="btn-galeria" onClick={irAlSiguiente}>▶</button>
                 </div>
             )}
         </div>

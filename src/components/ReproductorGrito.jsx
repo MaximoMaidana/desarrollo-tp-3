@@ -8,8 +8,8 @@ function ReproductorGrito({ cries }) {
     };
 
     return (
-        <div className="bloque-grito">
-            <button className="boton-grito" onClick={reproducirGrito}>
+        <div className="bloque-grito" style={{ textAlign: "center", marginTop: "15px" }}>
+            <button className="btn-grito" onClick={reproducirGrito} style={{ margin: "0 auto" }}>
                 🔊 Escuchar Grito
             </button>
         </div>

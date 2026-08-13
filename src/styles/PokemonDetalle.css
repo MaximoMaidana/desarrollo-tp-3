@@ -1,0 +1,467 @@
+@import url('./variables.css');
+
+/* ==========================================================================
+   1. LAYOUT PRINCIPAL (PokemonDetalle.jsx)
+   ========================================================================== */
+.pagina-detalle-pokemon {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 20px 30px;
+    font-family: var(--fuente-texto);
+    color: var(--pokedex-blanco);
+    box-sizing: border-box;
+}
+
+.pagina-detalle-pokemon > h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 1.7rem;
+}
+
+.cuerpo-detalle-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.tarjeta-detalle {
+    background-color: var(--pokedex-gris-card);
+    border: 2px solid var(--pokedex-gris-borde);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    box-sizing: border-box;
+}
+
+.tarjeta-detalle h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--pokedex-rojo);
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.05rem;
+}
+
+.stats-table thead th {
+    background-color: var(--pokedex-tabla-header-bg);
+    color: var(--pokedex-label-mutado);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+    text-align: left;
+    padding: 12px 15px;
+    border-bottom: 2px solid var(--pokedex-rojo);
+}
+
+.stats-table thead th:last-child {
+    text-align: right;
+}
+
+.stats-table tbody td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--pokedex-gris-borde);
+}
+
+.stats-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.stats-table tbody tr:hover {
+    background-color: var(--pokedex-tabla-fila-hover);
+}
+
+.stats-table tbody td:first-child {
+    font-weight: bold;
+    color: var(--pokedex-blanco);
+}
+
+.stats-table tbody td:last-child {
+    text-align: right;
+    color: var(--pokedex-rojo);
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   2. SELECTOR DE VARIANTES (SelectorVariantes.jsx)
+   ========================================================================== */
+.barra-superior-detalle {
+    margin-bottom: 18px;
+}
+
+.contenedor-selector-variantes {
+    background-color: var(--pokedex-gris-card);
+    border: 2px solid var(--pokedex-gris-borde);
+    border-left: 5px solid var(--pokedex-rojo);
+    border-radius: 8px;
+    padding: 10px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.etiqueta-variantes {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--pokedex-label-mutado);
+    text-transform: uppercase;
+}
+
+.select-formas-pokemon {
+    flex: 1;
+    max-width: 400px;
+    padding: 10px 35px 10px 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: var(--pokedex-gris-texto);
+    color: var(--pokedex-blanco);
+    border: 2px solid var(--pokedex-gris-borde);
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23FFFFFF'><path d='M0 3h12L6 10z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: calc(100% - 15px) center;
+}
+
+.select-formas-pokemon:focus {
+    border-color: var(--pokedex-rojo);
+    box-shadow: 0 0 8px rgba(227, 53, 13, 0.4);
+}
+
+/* ==========================================================================
+   3. FICHA POKÉMON (Biología, Imágenes, Audio)
+   ========================================================================== */
+.galeria-sprites {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    flex-grow: 1;
+    padding: 5px 0 20px;
+    margin-bottom: 25px;
+}
+
+.sprite-principal {
+    width: 400px;
+    height: 400px;
+    object-fit: contain;
+    filter: drop-shadow(0px 8px 10px rgba(0,0,0,0.5));
+    margin-bottom: 10px;
+}
+
+.controles-galeria {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--pokedex-label-mutado);
+    font-weight: bold;
+}
+
+.btn-galeria {
+    background-color: var(--pokedex-gris-borde);
+    border: none;
+    color: var(--pokedex-blanco);
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-galeria:hover:not(:disabled) {
+    background-color: var(--pokedex-rojo);
+}
+
+.btn-galeria:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.datos-biologicos {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border-top: 1px solid var(--pokedex-gris-borde);
+    border-bottom: 1px solid var(--pokedex-gris-borde);
+    padding: 25px 5px;
+    margin-bottom: 25px;
+}
+
+.dato-fila {
+    display: flex;
+    font-size: 1.25rem;
+}
+
+.dato-fila strong {
+    color: var(--pokedex-blanco);
+    width: 90px;
+}
+
+.dato-fila span {
+    color: var(--pokedex-gris-fondo);
+}
+
+.btn-grito {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--pokedex-gris-borde);
+    color: var(--pokedex-blanco);
+    border: 2px solid transparent;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-grito:hover {
+    background-color: var(--pokedex-tabla-fila-hover);
+    border-color: var(--pokedex-blanco);
+}
+
+/* ==========================================================================
+   4. PERFIL DE ENTRENAMIENTO (DatosEntrenamiento.jsx)
+   ========================================================================== */
+.card-perfil-entrenamiento {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.grupo-perfil-info {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.badge-exp {
+    background-color: var(--pokedex-rojo);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    margin-left: 8px;
+    display: inline-block;
+}
+
+.lista-habilidades {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.item-habilidad {
+    background-color: var(--pokedex-tabla-header-bg);
+    border-left: 4px solid var(--pokedex-gris-borde);
+    padding: 15px;
+    border-radius: 0 8px 8px 0;
+    transition: border-color 0.2s ease;
+}
+
+.item-habilidad:hover {
+    border-color: var(--pokedex-blanco);
+}
+
+.item-habilidad.es-oculta {
+    border-left-color: var(--tipo-psiquico);
+}
+
+.header-habilidad {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.nombre-habilidad {
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-transform: capitalize;
+}
+
+.badge-oculta {
+    background-color: var(--tipo-psiquico);
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.descripcion-habilidad {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Botón de Movimientos (Footer) */
+.footer-perfil-entrenamiento {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.separador-perfil {
+    border: 0;
+    border-top: 1px solid var(--pokedex-gris-borde);
+    margin-bottom: 20px;
+}
+
+.btn-ver-movimientos {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--pokedex-rojo);
+    color: var(--pokedex-blanco);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.btn-ver-movimientos:hover {
+    background-color: var(--pokedex-rojo-oscuro);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   5. CADENA EVOLUTIVA (CadenaEvolutiva.jsx)
+   ========================================================================== */
+.seccion-evoluciones {
+    grid-column: 1 / -1; /* Ocupa todo el ancho inferior */
+    background-color: var(--pokedex-gris-card);
+    border: 2px solid var(--pokedex-gris-borde);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    margin-top: 10px;
+}
+
+.seccion-evoluciones h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--pokedex-rojo);
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.vista-arbol-evolutivo {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto; /* Permite scroll horizontal si la cadena es muy larga */
+    padding-bottom: 15px;
+    padding-top: 10px;
+}
+
+/* Estilos de la estructura del árbol */
+.nodo-evolucion-contenedor {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.contenedor-hijos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ramas-evolutivas {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.flecha-evolucion {
+    font-size: 1.5rem;
+    color: var(--pokedex-label-mutado);
+    font-weight: bold;
+}
+
+.tarjeta-actual .card {
+    min-width: 180px; 
+    max-width: 220px;
+    margin: 0;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE (Móviles y Tablets)
+   ========================================================================== */
+@media (max-width: 850px) {
+    .cuerpo-detalle-layout {
+        grid-template-columns: 1fr; /* Apila las columnas en vertical */
+    }
+    
+    .contenedor-selector-variantes {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .select-formas-pokemon {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+
+
+.grupo-botones-accion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+    width: 100%;
+}
+
+
+.btn-comparar {
+    display: block;
+    text-align: center;
+    background-color: var(--pokedex-rojo);
+    color: var(--pokedex-blanco);
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    box-sizing: border-box;
+}
+
+.btn-comparar:hover {
+    background-color: var(--pokedex-rojo-oscuro);
+    transform: translateY(-2px);
+}
+
+.columna-derecha {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.tarjeta-perfil-estirada {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}

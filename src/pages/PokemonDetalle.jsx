@@ -36,22 +36,27 @@ function PokemonDetalle() {
     if (!pokemonData) return null;
     
     return(
-        <div className="detalle-pokemon">
-            <h2>{pokemonData.name.toUpperCase()}</h2>
-            <SelectorVariantes 
+        <div className="pagina-detalle-pokemon">
+            <header className="barra-superior-detalle">
+                <h2>{pokemonData.name.toUpperCase().replaceAll("-", " ")}</h2>
+                <SelectorVariantes 
                     urlEspecie={pokemonData.species.url} 
                     nombrePokemonActual={name} 
                 />
-            <div className="detail-layout">
+            </header>
+            <div className="cuerpo-detalle-layout">
                 {/* Data Blocks */}
                 <div className="columna-izquierda">
-                    <StatsBlock stats={pokemonData.stats} />
-                    
-                    <DatosEntrenamiento
-                        experienciaBase={pokemonData.base_experience} 
-                        habilidades={pokemonData.abilities}
-                        nombrePokemon={pokemonData.name}
-                    />
+                    <div className="tarjeta-detalle">
+                        <StatsBlock stats={pokemonData.stats} />
+                    </div>
+                    <div className="tarjeta-detalle" style={{ marginTop: "20px" }}>
+                        <DatosEntrenamiento
+                            experienciaBase={pokemonData.base_experience} 
+                            habilidades={pokemonData.abilities}
+                            nombrePokemon={pokemonData.name}
+                        />
+                    </div>
                 </div>
 
                 {/* Perfil al costado */}
