@@ -4,9 +4,13 @@ function RasgosFisicos({ altura, peso }) {
     const pesoKilos = (peso / 10).toFixed(1);
 
     return (
-        <div className="bloque-rasgos">
-            <p><strong>Altura:</strong> {alturaMetros} m</p>
-            <p><strong>Peso:</strong> {pesoKilos} kg</p>
+        <div className="datos-biologicos">
+            <div className="dato-fila">
+                <strong>Altura:</strong> <span>{alturaMetros} m</span>
+            </div>
+            <div className="dato-fila">
+                <strong>Peso:</strong> <span>{pesoKilos} kg</span>
+            </div>
         </div>
     );
 }
